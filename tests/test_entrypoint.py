@@ -7,7 +7,7 @@ from backend.__main__ import main
 
 class EntrypointTests(unittest.TestCase):
     @patch("backend.__main__.uvicorn.run")
-    def test_uses_platform_port_when_configured(self, run_server) -> None:
+    def test_uses_configured_port(self, run_server) -> None:
         with patch.dict(os.environ, {"PORT": "10000"}):
             main()
 

@@ -16,6 +16,6 @@ COPY --chown=10001:10001 raspiv-project/products.json ./raspiv-project/products.
 COPY --chown=10001:10001 raspiv-project/photos ./raspiv-project/photos
 
 USER 10001:10001
-EXPOSE 8000 10000
+EXPOSE 8000
 
 CMD ["python", "-m", "backend"]

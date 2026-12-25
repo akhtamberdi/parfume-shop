@@ -1,9 +1,0 @@
-services:
-  - type: web
-    name: tamshy
-    runtime: docker
-    plan: free
-    healthCheckPath: /health
-    envVars:
-      - key: WHATSAPP_PHONE
-        sync: false

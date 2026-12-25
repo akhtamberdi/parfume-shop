@@ -33,11 +33,9 @@ Open <http://127.0.0.1:8000>. Stop the container with `Ctrl+C`, or run `docker c
 
 WhatsApp ordering is optional. Set `WHATSAPP_PHONE` in the server environment (or an untracked local `.env` file for Compose) to enable it. The contact number is not stored in the repository.
 
-## Deploy on Render
+## Deploy on Vercel
 
-The `render.yaml` Blueprint builds the Dockerfile from GitHub, uses `/health` for health checks, and selects the free web-service plan. In Render, choose **New → Blueprint**, connect this repository, and deploy the detected `tamshy` service. Its target address is `https://tamshy.onrender.com` (if available). No local Docker installation is required.
-
-Render's free service sleeps after 15 minutes without traffic and can take about a minute to wake. Its filesystem is temporary; this app keeps product data and photos in the image and cart contents in each visitor's browser.
+Vercel detects FastAPI through the root `app.py` and `requirements.txt`. `vercel.json` includes the page assets, product catalog, and photos in the Python function. Import this GitHub repository as a Vercel project, select the free Hobby plan, and use `tamshy` as the project name; the desired address is `https://tamshy.vercel.app` if available. Vercel deploys natively and does not build the Dockerfile.
 
 ## Tests
 
