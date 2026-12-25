@@ -33,18 +33,19 @@ Open <http://127.0.0.1:8000>. Stop the container with `Ctrl+C`, or run `docker c
 
 WhatsApp ordering is optional. Set `WHATSAPP_PHONE` in the server environment (or an untracked local `.env` file for Compose) to enable it. The contact number is not stored in the repository.
 
-## Deploy on Vercel
+## Deploy on Google Cloud Run
 
-Vercel detects FastAPI through the root `app.py` and `requirements.txt`. `vercel.json` includes the page assets, product catalog, and photos in the Python function. Vercel Hobby is limited to personal or non-commercial use, so this shop needs a commercial-eligible plan; Vercel Pro currently starts at $20/month, with possible usage charges.
+Cloud Run builds the included Dockerfile through Cloud Build, so Docker does not need to be installed locally. Its free tier includes monthly request-based compute and request quotas in `us-central1`; billing must be enabled, and usage above the free tier or related resources can incur charges.
 
-To deploy manually without connecting the GitHub app, authenticate with the Vercel CLI and deploy the project:
+From Cloud Shell or a machine with the Google Cloud CLI installed, authenticate, select a Google Cloud project with billing enabled, and deploy:
 
 ```bash
-npx --yes vercel@latest login
-npx --yes vercel@latest deploy --prod --project tamshy --create-if-missing --yes
+gcloud auth login
+gcloud config set project YOUR_PROJECT_ID
+gcloud run deploy tamshy --source . --region us-central1 --allow-unauthenticated
 ```
 
-Repeat the deploy command after changes; manual deployments do not automatically follow GitHub pushes. The desired address is `https://tamshy.vercel.app` if available. Vercel deploys natively and does not build the Dockerfile.
+Cloud Run returns a public `run.app` URL containing `tamshy` and a generated project/region suffix. To deploy later changes manually, update the local checkout first and rerun the deploy command.
 
 ## Tests
 
