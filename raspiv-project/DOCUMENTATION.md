@@ -54,7 +54,7 @@ Browser behavior lives in `../static/js/app.js`, separate from the page structur
 | `g`, `photo` | added by the API based on the product id |
 
 ## 7. Run and deployment
-For local development, install `requirements.txt` and run `uvicorn app:app --reload`. To build and run the container, use `docker compose up --build`; the app listens on port 8000 and exposes `/health` for container health checks. For Vercel, import the GitHub repository as a FastAPI project; `vercel.json` bundles the static page, catalog, and product photos with the Python function. Vercel runs the app natively and does not use the Dockerfile.
+For local development, install `requirements.txt` and run `uvicorn app:app --reload`. To build and run the container, use `docker compose up --build`; the app listens on port 8000 and exposes `/health` for container health checks. For Vercel, `vercel.json` bundles the static page, catalog, and product photos with the FastAPI Python function. Vercel Hobby is for personal or non-commercial use; this shop requires a commercial-eligible plan. For a manual CLI deployment, run `npx --yes vercel@latest login` and then `npx --yes vercel@latest deploy --prod --project tamshy --create-if-missing --yes`. Vercel runs the app natively and does not use the Dockerfile.
 
 Set `WHATSAPP_PHONE` in the server environment to enable WhatsApp ordering. Keep the number in an environment variable, not in the repository. To add or update a fragrance, edit `products.json` and ensure a matching `<id>.jpg` exists in `photos/`.
 

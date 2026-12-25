@@ -35,7 +35,16 @@ WhatsApp ordering is optional. Set `WHATSAPP_PHONE` in the server environment (o
 
 ## Deploy on Vercel
 
-Vercel detects FastAPI through the root `app.py` and `requirements.txt`. `vercel.json` includes the page assets, product catalog, and photos in the Python function. Import this GitHub repository as a Vercel project, select the free Hobby plan, and use `tamshy` as the project name; the desired address is `https://tamshy.vercel.app` if available. Vercel deploys natively and does not build the Dockerfile.
+Vercel detects FastAPI through the root `app.py` and `requirements.txt`. `vercel.json` includes the page assets, product catalog, and photos in the Python function. Vercel Hobby is limited to personal or non-commercial use, so this shop needs a commercial-eligible plan; Vercel Pro currently starts at $20/month, with possible usage charges.
+
+To deploy manually without connecting the GitHub app, authenticate with the Vercel CLI and deploy the project:
+
+```bash
+npx --yes vercel@latest login
+npx --yes vercel@latest deploy --prod --project tamshy --create-if-missing --yes
+```
+
+Repeat the deploy command after changes; manual deployments do not automatically follow GitHub pushes. The desired address is `https://tamshy.vercel.app` if available. Vercel deploys natively and does not build the Dockerfile.
 
 ## Tests
 
