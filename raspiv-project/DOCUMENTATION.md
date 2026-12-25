@@ -1,4 +1,4 @@
-# «Распив» perfume decant shop: full documentation
+# Tamshy perfume decant shop: full documentation
 
 ## Contents
 1. What the project is
@@ -54,7 +54,7 @@ Browser behavior lives in `../static/js/app.js`, separate from the page structur
 | `g`, `photo` | added by the API based on the product id |
 
 ## 7. Run and deployment
-For local development, install `requirements.txt` and run `uvicorn app:app --reload`. To build and run the container, use `docker compose up --build`; the app listens on port 8000 and exposes `/health` for container health checks.
+For local development, install `requirements.txt` and run `uvicorn app:app --reload`. To build and run the container, use `docker compose up --build`; the app listens on port 8000 and exposes `/health` for container health checks. `render.yaml` configures a free Render Docker web service that follows the platform's assigned `PORT`.
 
 Set `WHATSAPP_PHONE` in the server environment to enable WhatsApp ordering. Keep the number in an environment variable, not in the repository. To add or update a fragrance, edit `products.json` and ensure a matching `<id>.jpg` exists in `photos/`.
 
