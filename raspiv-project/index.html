@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Распив — нишевая парфюмерия</title>
+<meta name="description" content="Нишевая парфюмерия на распив в объёмах 2, 5 и 10 мл. Подбор по погоде, ноты и цены в тенге.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f4,#120a0d);--ink:light-dark(#1d1215,#f3e9e4);--mute:light-dark(#6d5a5e,#b9a5a8);
+--wine:#3d0c1a;--wine2:#5a1426;--gold:#d9b45a;--card:light-dark(#fff,#1d1216);--line:light-dark(#eadfd8,#33222a);
+--chip:light-dark(#f4ece6,#2a1a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--wine);color:#f6e7d8;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+nav b{font-family:Cormorant,serif;font-size:24px;letter-spacing:.02em;flex:1}
+nav a{text-decoration:none;font-size:15px;opacity:.85}
+#cartBtn{background:var(--gold);color:#2a0a12;border:0;border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px}
+.hero{background:var(--wine);color:#f6e7d8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:600}
+.hero p{font-size:17px;max-width:34em;color:#e7cfc6}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px}
+.facts div{font-size:14px;color:#e7cfc6}.facts strong{display:block;font-family:Cormorant,serif;font-size:32px;color:var(--gold);line-height:1}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:2%;padding-bottom:6px;border-bottom:3px solid #6e2236}
+.shelf img{width:18%;height:auto;border-radius:10px;background:#fff;padding:4px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.shelf{order:-1}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.tools h2{font-size:clamp(30px,4vw,42px);flex:1 1 100%;margin-bottom:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--wine2);color:#fff;border-color:var(--wine2)}
+#q{flex:1 1 220px;font-size:16px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/3;display:flex;align-items:flex-end;justify-content:center;padding-top:10px}
+.ph img{width:100%;height:100%;object-fit:contain;padding:8px 8px 0}
+.ph svg{height:92%;width:auto}
+.ph small{position:absolute;top:10px;left:12px;font-size:13px;background:rgba(255,255,255,.85);color:#3d0c1a;border-radius:999px;padding:2px 10px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.brand{font-size:13px;color:var(--mute)}
+.card h3{font-size:28px;font-weight:600}
+.sex{font:600 13px Manrope,sans-serif;vertical-align:middle;border-radius:999px;padding:3px 10px;background:var(--chip);border:1px solid var(--line);white-space:nowrap}
+.fam{font-size:14px;color:var(--mute)}
+.vol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vol button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:8px 4px;min-height:52px;line-height:1.2}
+.vol button b{display:block;font-size:16px}
+.vol button span{font-size:13px;color:var(--mute)}
+.vol button[aria-pressed=true]{border-color:var(--wine2);background:var(--wine2);color:#fff}
+.vol button[aria-pressed=true] span{color:#f0d6cf}
+.add{background:var(--wine);color:#fff;border:0;border-radius:12px;min-height:46px;font-weight:700}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:2px}
+.pyr div{text-align:center;font-size:14px;padding:7px 10px;border-radius:8px;width:100%}
+.pyr div i{font-style:normal;display:block;font-size:12px;opacity:.75}
+.pyr .t{width:64%;background:light-dark(#f7ead2,#3a2f1c)}
+.pyr .h{width:82%;background:light-dark(#f2d5d6,#3e2128)}
+.pyr .b{background:light-dark(#e3cdbd,#352419)}
+.wx{display:flex;flex-wrap:wrap;gap:6px}
+.wx span{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--chip);border:1px solid var(--line)}
+.wx span.on{background:light-dark(#fff3d6,#3b2e12);border-color:var(--gold)}
+.more{font-size:14px;color:var(--mute)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.how{background:var(--wine2);color:#f6e7d8}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+.how h2{grid-column:1/-1;font-size:clamp(30px,4vw,42px)}
+.how h3{font-size:24px;color:var(--gold);margin-bottom:6px}
+.how p{margin:0;color:#ecd6cf}
+footer{background:var(--wine);color:#d9c0b8;font-size:14px}
+/* cart */
+#cart{position:fixed;inset:0;z-index:20;display:none;background:rgba(20,6,10,.55)}
+#cart.open{display:flex;justify-content:flex-end}
+#cart aside{background:var(--bg);width:min(440px,100%);height:100%;overflow:auto;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+#cart h2{font-size:34px}
+.line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.line div{flex:1}.line small{color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.total{font-family:Cormorant,serif;font-size:30px}
+.btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:12px;min-height:48px;padding:12px;font-weight:700}
+.wa{background:#1f7a4d;color:#fff}.cp{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.close{align-self:flex-end;border:0;background:none;color:var(--ink);font-size:16px;min-height:44px}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<nav><b>Распив</b><a href="#shop">Ароматы</a><a href="#how">Как заказать</a><button id="cartBtn">Корзина · <span id="cnt">0</span></button></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Оригинальная нишевая парфюмерия на распив</h1>
+    <p>Попробуйте аромат за долю цены флакона. Разливаем из личной коллекции в стеклянные атомайзеры на 2, 5 и 10 мл. У каждого аромата есть пирамида нот и подсказка, в какую погоду он раскрывается лучше всего.</p>
+    <div class="facts"><div><strong>15</strong>ароматов</div><div><strong>2 · 5 · 10</strong>мл</div><div><strong>от 2 500 ₸</strong>за пробник</div></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</div></header>
+
+<main class="band" id="shop"><div class="wrap">
+  <div class="tools">
+    <h2>Какая сегодня погода?</h2>
+    <div id="wxf" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <input id="q" type="search" placeholder="Поиск по названию или ноте, например «вишня»" aria-label="Поиск">
+  </div>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<section class="how band" id="how"><div class="wrap">
+  <h2>Как заказать</h2>
+  <div><h3>Выберите объём</h3><p>Нажмите 2, 5 или 10 мл в карточке и добавьте аромат в корзину. Можно собрать несколько пробников сразу.</p></div>
+  <div><h3>Отправьте заказ</h3><p>В корзине можно скопировать готовый список ароматов с ценами. Отправка через WhatsApp появится после настройки контакта магазина.</p></div>
+  <div><h3>Оплата и доставка</h3><p>Оплата через Kaspi. Доставка по городу и по Казахстану, срок и стоимость уточняем в переписке.</p></div>
+  <div><h3>Только оригинал</h3><p>Разливаем из флаконов при вас на видео по запросу, батч-код каждого флакона можно проверить.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Пирамиды нот составлены по данным брендов и открытых каталогов. Ссылка «Fragrantica» в каждой карточке открывает аромат для сверки. Там, где фото ещё нет, показан рисунок флакона.</div></footer>
+
+<div id="cart" role="dialog" aria-modal="true" aria-label="Корзина"><aside>
+  <button class="close" id="cClose">Закрыть ✕</button>
+  <h2>Ваш заказ</h2>
+  <div id="lines"></div>
+  <div class="total" id="tot"></div>
+  <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+  <button class="btn cp" id="cp">Скопировать заказ</button>
+  <small id="cpMsg" style="color:var(--mute)"></small>
+</aside></div>
+
+<script>
+{
+// ===== Настройки магазина =====
+let PHONE = "";
+// Чтобы поставить своё фото, впишите в photo строку data:image/jpeg;base64,... (или пришлите фото — вставим)
+const W = {cold:"Мороз и холод", cool:"Прохлада", warm:"Тепло", hot:"Жара"};
+const WT = {cold:"ниже +5°", cool:"+5…+18°", warm:"+18…+26°", hot:"выше +26°"};
+
+let P = [];
+const ML=[2,5,10];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("ru-RU").replace(/\u00a0/g," ")+" ₸";
+
+// Иллюстрация флакона: 5 силуэтов, цвет жидкости свой у каждого аромата
+function bottle(c,s,id){
+  const g="g"+id;
+  const body={
+   r:'<rect x="22" y="58" width="76" height="92" rx="14"/>',
+   t:'<rect x="30" y="46" width="60" height="104" rx="8"/>',
+   k:'<rect x="24" y="60" width="72" height="90" rx="4"/>',
+   g:'<path d="M60 52 L100 92 L60 150 L20 92 Z"/>',
+   j:'<rect x="26" y="66" width="68" height="84" rx="6"/>'}[s];
+  const cap={r:'<rect x="44" y="20" width="32" height="32" rx="6"/>',t:'<rect x="40" y="14" width="40" height="28" rx="4"/>',
+   k:'<rect x="38" y="22" width="44" height="34" rx="2"/>',g:'<circle cx="60" cy="32" r="16"/>',j:'<rect x="42" y="34" width="36" height="28" rx="3"/>'}[s];
+  return `<svg viewBox="0 0 120 164" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".78"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+  <ellipse cx="60" cy="156" rx="44" ry="6" fill="#000" opacity=".18"/>
+  <rect x="52" y="44" width="16" height="16" fill="#b8b0a6"/>
+  <g fill="#d9b45a">${cap}</g><g fill="url(#${g})" stroke="rgba(255,255,255,.35)" stroke-width="2">${body}</g>
+  <rect x="34" y="96" width="52" height="24" rx="3" fill="rgba(255,255,255,.88)"/>
+  <rect x="28" y="66" width="6" height="60" rx="3" fill="#fff" opacity=".35"/></svg>`;
+}
+
+let wf=null;
+const wxf=document.getElementById("wxf");
+wxf.innerHTML=`<button class="chip" data-w="" aria-pressed="true">Все</button>`+Object.keys(W).map(k=>`<button class="chip" data-w="${k}" aria-pressed="false">${W[k]} <small>${WT[k]}</small></button>`).join("");
+wxf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;wf=b.dataset.w||null;
+  wxf.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+const q=document.getElementById("q");q.addEventListener("input",draw);
+
+const sel={};
+let cart={};try{cart=JSON.parse(localStorage.getItem("raspiv-cart")||"{}")}catch(e){}
+
+function card(p){
+  const photo=p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.brand+' '+p.name)}">`:`${bottle(p.c,p.s,p.id)}<small>фото скоро</small>`;
+  const fr="https://www.fragrantica.ru/search/?query="+encodeURIComponent(p.brand.replace(" Le Gemme","").replace("Xerjoff ","")+" "+p.name);
+  return `<article class="card" data-id="${p.id}">
+   <div class="ph" style="background:${p.photo?"#fff":`linear-gradient(${p.c}22,${p.c}0a)`}">${photo}</div>
+   <div class="body">
+    <div><div class="brand">${esc(p.brand)} · ${esc(p.type)}</div><h3>${esc(p.name)} <span class="sex">${p.g}</span></h3><div class="fam">${esc(p.fam)}</div></div>
+    <div class="vol">${ML.map((m,i)=>`<button data-i="${i}" aria-pressed="${sel[p.id]==i}"><b>${m} мл</b><span>${fmt(p.p[i])}</span></button>`).join("")}</div>
+    <button class="add">В корзину · ${fmt(p.p[sel[p.id]])}</button>
+    <div class="pyr"><div class="t"><i>Верхние ноты</i>${esc(p.t)}</div><div class="h"><i>Ноты сердца</i>${esc(p.h)}</div><div class="b"><i>Базовые ноты</i>${esc(p.b)}</div></div>
+    <div class="wx">${Object.keys(W).filter(k=>p.wx.includes(k)).map(k=>`<span class="${k==p.wx[0]?'on':''}">${W[k]}</span>`).join("")}</div>
+    <div class="more">${esc(p.day)} · <a href="${fr}" target="_blank" rel="noopener">Fragrantica</a></div>
+   </div></article>`;
+}
+const grid=document.getElementById("grid");
+function list(){const s=q.value.trim().toLowerCase();
+  return P.filter(p=>(!wf||p.wx.includes(wf))&&(!s||[p.brand,p.name,p.g,p.t,p.h,p.b,p.fam].join(" ").toLowerCase().includes(s)))
+   .sort((a,b)=>wf?a.wx.indexOf(wf)-b.wx.indexOf(wf):0)}
+function draw(){const l=list();grid.innerHTML=l.length?l.map(card).join(""):`<div class="empty">Ничего не нашлось. Попробуйте другую ноту.</div>`}
+grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const id=c.dataset.id,p=P.find(x=>x.id==id);
+  const v=e.target.closest(".vol button");
+  if(v){sel[id]=+v.dataset.i;c.querySelectorAll(".vol button").forEach(x=>x.setAttribute("aria-pressed",x===v));c.querySelector(".add").textContent="В корзину · "+fmt(p.p[sel[id]])}
+  if(e.target.closest(".add")){const k=id+"|"+sel[id];cart[k]=(cart[k]||0)+1;save();const a=c.querySelector(".add");a.textContent="Добавлено ✓";setTimeout(()=>a.textContent="В корзину · "+fmt(p.p[sel[id]]),1200)}
+});
+
+const cartEl=document.getElementById("cart");
+function lines(){return Object.entries(cart).filter(([,n])=>n>0).map(([k,n])=>{const[id,i]=k.split("|");const p=P.find(x=>x.id==id);return{k,n,p,ml:ML[i],price:p.p[i]}})}
+function text(){const l=lines();return "Здравствуйте! Хочу заказать распив:\n"+l.map(x=>`• ${x.p.brand} ${x.p.name}, ${x.ml} мл × ${x.n} = ${fmt(x.price*x.n)}`).join("\n")+`\nИтого: ${fmt(l.reduce((s,x)=>s+x.price*x.n,0))}`}
+function save(){try{localStorage.setItem("raspiv-cart",JSON.stringify(cart))}catch(e){}renderCart()}
+function renderCart(){const l=lines();document.getElementById("cnt").textContent=l.reduce((s,x)=>s+x.n,0);
+  document.getElementById("lines").innerHTML=l.length?l.map(x=>`<div class="line"><div>${esc(x.p.brand)} ${esc(x.p.name)}<br><small>${x.ml} мл · ${fmt(x.price)}</small></div>
+   <div class="qty"><button data-k="${x.k}" data-d="-1" aria-label="Меньше">−</button><span>${x.n}</span><button data-k="${x.k}" data-d="1" aria-label="Больше">+</button></div></div>`).join(""):`<p class="more">Корзина пуста. Выберите объём в карточке аромата.</p>`;
+  document.getElementById("tot").textContent=l.length?"Итого: "+fmt(l.reduce((s,x)=>s+x.price*x.n,0)):"";
+  const wa=document.getElementById("wa");wa.style.display=l.length&&PHONE?"block":"none";wa.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(text());
+  document.getElementById("cp").style.display=l.length?"block":"none"}
+document.getElementById("lines").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+ +b.dataset.d);save()});
+document.getElementById("cartBtn").onclick=()=>cartEl.classList.add("open");
+document.getElementById("cClose").onclick=()=>cartEl.classList.remove("open");
+cartEl.addEventListener("click",e=>{if(e.target===cartEl)cartEl.classList.remove("open")});
+addEventListener("keydown",e=>{if(e.key=="Escape")cartEl.classList.remove("open")});
+document.getElementById("cp").onclick=async()=>{const m=document.getElementById("cpMsg");try{await navigator.clipboard.writeText(text());m.textContent="Заказ скопирован. Отправьте его продавцу в WhatsApp или Instagram."}catch(e){m.textContent=text()}};
+
+addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({"Бренд":p.brand,"Аромат":p.name,"Для кого":p.g,"2 мл":fmt(p.p[0]),"5 мл":fmt(p.p[1]),"10 мл":fmt(p.p[2]),"Верх":p.t,"Сердце":p.h,"База":p.b,"Погода":p.wx.map(k=>W[k]).join(", ")}))));
+
+async function loadShop(){
+  const [productsResponse,settingsResponse]=await Promise.all([fetch("/api/products"),fetch("/api/shop-settings")]);
+  if(!productsResponse.ok||!settingsResponse.ok)throw new Error("Не удалось загрузить данные магазина");
+  P=await productsResponse.json();
+  PHONE=(await settingsResponse.json()).whatsappPhone;
+  P.forEach(p=>sel[p.id]=1);
+  document.getElementById("shelf").innerHTML=["as","isb","hed","ods","her"].map(i=>`<img src="/photos/${i}.jpg" alt="">`).join("");
+  draw();renderCart();
+}
+loadShop().catch(error=>{
+  console.error(error);
+  grid.innerHTML='<div class="empty" role="alert">Не удалось загрузить каталог. Попробуйте обновить страницу.</div>';
+});
+}
+</script>
+</body>
+</html>
